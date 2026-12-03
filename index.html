@@ -1,345 +1,387 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Kevin Jordan · Data Scientist, Sports & Business Analytics</title>
+  <meta name="description" content="Kevin Jordan is a Berkeley-based data scientist with 7+ years across B2B SaaS, marketing analytics and professional sports: Atlassian, Bridgenext, the Arizona Cardinals and Cal Baseball.">
+  <meta property="og:title" content="Kevin Jordan · Data Scientist">
+  <meta property="og:description" content="Marketing measurement, experimentation, agentic AI tools and sports analytics. Atlassian · Bridgenext · Arizona Cardinals · Cal Baseball.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://kjordan18.github.io/">
+  <meta property="og:image" content="https://kjordan18.github.io/img/headshot.jpg">
+  <link rel="icon" href="img/favicon.ico">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;9..144,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f7f6f2;
+      --surface: #ffffff;
+      --ink: #14181f;
+      --muted: #5b6472;
+      --line: #e3e1da;
+      --accent: #1f4e8c;
+      --accent-soft: #e8eef7;
+      --gold: #b5832a;
+      --radius: 14px;
+      --max: 1080px;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0f1218; --surface: #161b23; --ink: #e9ecf1; --muted: #9aa4b2;
+        --line: #262d38; --accent: #7fa8e6; --accent-soft: #1b2636; --gold: #d9a854;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; scroll-padding-top: 72px; }
+    body {
+      margin: 0; background: var(--bg); color: var(--ink);
+      font: 16px/1.6 Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
 
-  <head>
+    /* nav */
+    header.nav {
+      position: sticky; top: 0; z-index: 10;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(10px); border-bottom: 1px solid var(--line);
+    }
+    header.nav .wrap { display: flex; align-items: center; justify-content: space-between; height: 60px; }
+    .brand { font-weight: 700; color: var(--ink); letter-spacing: -0.01em; }
+    .brand:hover { text-decoration: none; }
+    nav ul { list-style: none; display: flex; gap: 22px; margin: 0; padding: 0; }
+    nav a { color: var(--muted); font-size: 14px; font-weight: 500; }
+    nav a:hover { color: var(--ink); text-decoration: none; }
+    @media (max-width: 760px) { nav ul { gap: 14px; } nav li.opt { display: none; } }
 
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <meta name="description" content="">
-    <meta name="author" content="">
+    /* hero */
+    .hero { padding: 72px 0 56px; }
+    .hero .wrap { display: grid; grid-template-columns: 1fr 260px; gap: 56px; align-items: center; }
+    .eyebrow { color: var(--gold); font-weight: 600; font-size: 13px; letter-spacing: .12em; text-transform: uppercase; margin: 0 0 14px; }
+    h1 { font-family: Fraunces, Georgia, serif; font-size: clamp(40px, 6vw, 64px); line-height: 1.04; letter-spacing: -0.02em; margin: 0 0 20px; }
+    .lede { font-size: 18px; color: var(--muted); max-width: 620px; margin: 0 0 28px; }
+    .lede strong { color: var(--ink); font-weight: 600; }
+    .headshot { width: 260px; height: 260px; border-radius: 50%; object-fit: cover; border: 6px solid var(--surface); box-shadow: 0 10px 30px rgba(0,0,0,.12); }
+    .btns { display: flex; flex-wrap: wrap; gap: 10px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 8px; padding: 10px 16px; border-radius: 999px;
+      font-size: 14px; font-weight: 600; border: 1px solid var(--line); color: var(--ink); background: var(--surface);
+    }
+    .btn:hover { text-decoration: none; border-color: var(--accent); }
+    .btn.primary { background: var(--accent); color: #fff; border-color: var(--accent); }
+    @media (prefers-color-scheme: dark) { .btn.primary { color: #0f1218; } }
+    .btn svg { width: 16px; height: 16px; fill: currentColor; }
+    @media (max-width: 760px) {
+      .hero { padding: 40px 0 32px; }
+      .hero .wrap { grid-template-columns: 1fr; gap: 28px; }
+      .headshot { width: 140px; height: 140px; order: -1; }
+    }
 
-    <title>Kevin Jordan's Website</title>
+    /* stats */
+    .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius); overflow: hidden; }
+    .stat { background: var(--surface); padding: 22px 20px; }
+    .stat b { display: block; font-family: Fraunces, Georgia, serif; font-size: 32px; line-height: 1.1; color: var(--accent); }
+    .stat span { font-size: 14px; color: var(--muted); }
+    @media (max-width: 760px) { .stats { grid-template-columns: 1fr 1fr; } }
 
-    <!-- Bootstrap core CSS -->
-    <link href="vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+    section { padding: 64px 0 8px; }
+    h2 { font-family: Fraunces, Georgia, serif; font-size: 32px; letter-spacing: -0.01em; margin: 0 0 8px; }
+    .sub { color: var(--muted); margin: 0 0 28px; }
 
-    <!-- favicon  -->
-    <link rel="shortcut icon" type="image/png" href="img/favicon.ico"/>
+    /* projects */
+    .cards { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    @media (max-width: 760px) { .cards { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius);
+      padding: 26px; display: flex; flex-direction: column; gap: 12px;
+    }
+    .card .tag { font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--gold); }
+    .card h3 { margin: 0; font-size: 22px; letter-spacing: -0.01em; }
+    .card p { margin: 0; color: var(--muted); }
+    .card ul { margin: 0; padding-left: 18px; color: var(--muted); font-size: 15px; }
+    .card ul li { margin: 4px 0; }
+    .chips { display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip { font-size: 12px; padding: 3px 10px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); font-weight: 500; }
+    .card .btns { margin-top: auto; padding-top: 6px; }
 
-    <!-- Custom fonts for this template -->
-    <link href="https://fonts.googleapis.com/css?family=Saira+Extra+Condensed:500,700" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css?family=Muli:400,400i,800,800i" rel="stylesheet">
-    <link href="vendor/fontawesome-free/css/all.min.css" rel="stylesheet">
+    /* experience */
+    .job { display: grid; grid-template-columns: 200px 1fr; gap: 28px; padding: 28px 0; border-top: 1px solid var(--line); }
+    .job:first-of-type { border-top: 0; padding-top: 4px; }
+    .job .when { color: var(--muted); font-size: 14px; font-weight: 500; }
+    .job .when .org { display: block; color: var(--ink); font-weight: 700; font-size: 16px; margin-bottom: 2px; }
+    .job h3 { margin: 0 0 4px; font-size: 19px; }
+    .job .note { color: var(--muted); font-size: 15px; margin: 0 0 10px; font-style: italic; }
+    .job h4 { margin: 14px 0 4px; font-size: 13px; text-transform: uppercase; letter-spacing: .08em; color: var(--accent); }
+    .job ul { margin: 0; padding-left: 18px; }
+    .job li { margin: 6px 0; }
+    .job li strong { font-weight: 600; }
+    @media (max-width: 760px) { .job { grid-template-columns: 1fr; gap: 8px; } }
 
-    <!-- Custom styles for this template -->
-    <link href="css/resume.min.css" rel="stylesheet">
+    /* skills */
+    .skills { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+    @media (max-width: 900px) { .skills { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 560px) { .skills { grid-template-columns: 1fr; } }
+    .skill { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
+    .skill h3 { margin: 0 0 10px; font-size: 15px; }
 
-  </head>
+    /* education */
+    .edu { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    @media (max-width: 760px) { .edu { grid-template-columns: 1fr; } }
+    .edu .card h3 { font-size: 18px; }
 
-  <body id="page-top">
+    /* archive */
+    details { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 22px; }
+    summary { cursor: pointer; font-weight: 600; }
+    .archive { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 28px; margin-top: 16px; }
+    @media (max-width: 760px) { .archive { grid-template-columns: 1fr; } }
+    .archive div { font-size: 15px; color: var(--muted); }
+    .archive a { font-weight: 600; }
 
-    <nav class="navbar navbar-expand-lg navbar-dark bg-primary fixed-top" id="sideNav">
-      <a class="navbar-brand js-scroll-trigger" href="#page-top">
-        <span class="d-block d-lg-none">Kevin Jordan</span>
-        <span class="d-none d-lg-block">
-          <img class="img-fluid img-profile rounded-circle mx-auto mb-2" src="img/profile.jpg" alt="">
-        </span>
-      </a>
-      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <div class="collapse navbar-collapse" id="navbarSupportedContent">
-        <ul class="navbar-nav">
-          <li class="nav-item">
-            <a class="nav-link js-scroll-trigger" href="#about">About</a>
-          </li>
-          <li class="nav-item">
-              <a class="nav-link js-scroll-trigger" href="#experience">Experience</a>
-          </li>
-          <li class="nav-item">
-              <a class="nav-link js-scroll-trigger" href="#education">Education</a>
-            </li>
-          <li class="nav-item">
-            <a class="nav-link js-scroll-trigger" href="#projects">Projects</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link js-scroll-trigger" href="#skills">Skills</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link js-scroll-trigger" href="#additional_content">Additional Content</a>
-          </li>
-        </ul>
-      </div>
+    footer { margin-top: 72px; padding: 40px 0 56px; border-top: 1px solid var(--line); }
+    footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 20px; align-items: center; }
+    footer h2 { font-size: 26px; margin: 0 0 4px; }
+    footer p { margin: 0; color: var(--muted); }
+  </style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="wrap">
+    <a class="brand" href="#top">Kevin Jordan</a>
+    <nav>
+      <ul>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#experience">Experience</a></li>
+        <li class="opt"><a href="#skills">Skills</a></li>
+        <li class="opt"><a href="#education">Education</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
     </nav>
+  </div>
+</header>
 
-    <div class="container-fluid p-0">
-
-      <section class="resume-section p-3 p-lg-5 d-flex d-column" id="about">
-        <div class="my-auto">
-          <h1 class="mb-0">Kevin
-            <span class="text-primary">Jordan</span>
-          </h1>
-          <div class="subheading mb-5"> Berkeley, CA · (415) 350-6512 ·
-            <a href="mailto:kjordan.pitzer17@gmail.com">kjordan.pitzer17@gmail.com</a>
-          </div>
-          <p class="lead mb-5">Data analyst currently applying machine learning and analytical research to assist with in game decisions and player development. I have a background in mathematical economics and am looking to leverage technical skills along with leadership, experience, and critical thinking skills to advance business performance and assist in decision making.</p>
-          <div class="social-icons">
-            <a href="https://www.linkedin.com/in/kevin-jordan-792a43110/">
-              <i class="fab fa-linkedin-in"></i>
-            </a>
-            <a href="https://github.com/kjordan18/kjordan18.github.io">
-              <i class="fab fa-github"></i>
-            </a>
-            <a href="https://twitter.com/kjordann6">
-              <i class="fab fa-twitter"></i>
-            </a>
-            <a href="Kevin_Jordans_Resume.pdf" download="Kevin Jordan's Resume">
-              <i class="fas fa-file-pdf"></i>
-            </a>
-          </div>
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Data Scientist · Berkeley, CA</p>
+        <h1>Data science for the front office and the field.</h1>
+        <p class="lede">I have spent 7+ years turning data into decisions across <strong>B2B SaaS</strong>, <strong>marketing analytics consulting</strong> and <strong>professional sports</strong>, at Atlassian, Bridgenext, the <strong>Arizona Cardinals</strong> and <strong>Cal Baseball</strong>. My focus is marketing measurement, experimentation and causal inference, production pipelines in Databricks, and AI agents that non-technical people can use safely on live data.</p>
+        <div class="btns">
+          <a class="btn primary" href="assets/Kevin_Jordan_Resume_Data_Science.pdf" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24"><path d="M6 2h9l5 5v15H6zM14 3.5V8h4.5zM8 12h8v1.5H8zm0 3h8v1.5H8zm0 3h5v1.5H8z"/></svg>Resume
+          </a>
+          <a class="btn" href="https://www.linkedin.com/in/kevin-jordan-792a43110/" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.6h.06c.53-1 1.83-2.06 3.77-2.06 4.03 0 4.77 2.65 4.77 6.1V21h-4v-5c0-1.2-.02-2.73-1.66-2.73-1.67 0-1.92 1.3-1.92 2.64V21h-4z"/></svg>LinkedIn
+          </a>
+          <a class="btn" href="https://github.com/kjordan18" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.52-1.33-1.28-1.69-1.28-1.69-1.05-.71.08-.7.08-.7 1.15.08 1.76 1.19 1.76 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.83 1.19 3.09 0 4.41-2.7 5.38-5.26 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5z"/></svg>GitHub
+          </a>
+          <a class="btn" href="mailto:kjordan.pitzer17@gmail.com">
+            <svg viewBox="0 0 24 24"><path d="M2 5h20v14H2zm2 2v.4l8 5.2 8-5.2V7zm16 10V9.8l-8 5.2-8-5.2V17z"/></svg>Email
+          </a>
         </div>
-      </section>
-
-      <hr class="m-0">
-
-      <section class="resume-section p-3 p-lg-5 d-flex flex-column" id="experience">
-          <div class="my-auto">
-            <h2 class="mb-5">Experience</h2>
-            <ul class="fa-ul mb-0">
-              <li>
-                  <div class="resume-content mr-auto">
-                      <h3 class="mb-0">UC Berkeley Baseball Operations Analyst</h3>
-                        <div class="resume-date text-md-right">
-                          <span class="text-primary">February 2019 - Present</span>
-                        </div>
-                      <div class="subheading mb-3">Data Analyst</div>
-                      <p>Create analytical scouting reports using Synergy, a data and video software, to assist in-game decision making
-                          Conduct analytical research projects using Trackman Data and computing languages to help player development
-                          Create visualizations and use video to help players understand and implement analytical findings.                          
-                          </p>
-                      </div>
-                  <div class="resume-content mr-auto">
-                      <h3 class="mb-0">Compass Education Group</h3>
-                        <div class="resume-date text-md-right">
-                          <span class="text-primary">September 2017 - Present</span>
-                        </div>
-                      <div class="subheading mb-3">Mathematics Tutor</div>
-                      <p>Specialize in high-stakes college admission tests and high level subject tests while providing academic tutoring for pre-algebra through multivariable calculus.
-                          Provide customized one-on-one in-home instructional programs structured around learning style, ability, and testing performance
-                          Communicate with parents to ensure maximum score increase and a high-quality experience
-                          </p>
-                      </div>
-                      
-                    <div class="resume-content mr-auto">
-                      <h3 class="mb-0">Tamalpais High School</h3>
-                        <div class="resume-date text-md-right">
-                          <span class="text-primary">January 2018 - January 2019</span>
-                        </div>
-                      <div class="subheading mb-3">Volunteer Baseaball Coach</div>
-                      <p>Assist in practices and games, lead offensive and catcher-focused defensive instructional drills, and help provide a positive and productive environment for high school athletes to thrive. In addition, mentoring these student athletes and providing academic, athletic, and life advice are part of my responsibilites.
-                        </p>
-                      </div>
-                        
-                        
-                    
-                </li>
-            </ul>
-          </div>
-        </section>
-
-        <section class="resume-section p-3 p-lg-5 d-flex flex-column" id="education">
-            <div class="my-auto">
-              <h2 class="mb-5">Education</h2>
-    
-              <div class="resume-item d-flex flex-column flex-md-row">
-                <div class="resume-content mr-auto">
-                  <h3 class="mb-0">UC Berkeley Extension</h3>
-                  <div class="subheading mb-3">Data Analytics & Visualization Bootcamp</div>
-                  <p>24-week fast-paced, intensive graduate level program focused on providing a foundation of practical and technical skills to solve complex real-world problems</p>
-                  <ul></ul>
-                  <p>GPA: 4.0</p>
-                </div>
-                <div class="resume-date text-md-right">
-                  <span class="text-primary">February 2018 - August 2018</span>
-                </div>
-              </div>
-    
-              <div class="resume-item d-flex flex-column flex-md-row mb-5">
-                <div class="resume-content mr-auto">
-                  <h3 class="mb-0">Pitzer College</h3>
-                  <div class="subheading mb-3">Bachelor of Arts: Mathematical Economics</div>
-                  <p>Highly motivated student-athlete and two year varsity captain with exceptional time management and communication skills</p>
-                    <ul></ul>
-                    <p>GPA: 3.30</p>
-                </div>
-                <div class="resume-date text-md-right">
-                  <span class="text-primary">August 2013 - May 2017</span>
-                </div>
-              </div>
-    
-            </div>
-          </section>
-
-          <hr class="m-0">
-
-
-      <section class="resume-section p-3 p-lg-5 d-flex flex-column" id="projects">
-        <div class="my-auto">
-          <h2 class="mb-5">Projects</h2>
-
-          <div class="resume-item d-flex flex-column flex-md-row mb-5">
-            <div class="resume-content mr-auto">
-              <h3 class="mb-0">MVP Machine Learning Predictions</h3>
-              <div class="subheading mb-3">sklearn, Gradient Boosting Classifier, Pandas, Numpy, Matplotlib</div>
-              <p>Worked independently to create predictions for this season’s Most Valuable Player award using machine learning. The model generated perfect predictions for the 20 years of testing data used.
-                Used Python, Pandas to structure the data properly, used sklearn to create a Gradient Boosting Classifier model to generate feature impact on the predictions, used matplotlib to visualize.                
-              </p>
-            </div>
-            <div class="resume-date text-md-right">
-              <a href = "https://github.com/kjordan18/kjordan18.github.io/blob/master/MVP%20Machine%20Learning%20Predictions/Machine_Learning_Predictions.ipynb">
-              <i class = "fab fa-github"></i>
-            </a>
-            </div>
-          </div>
-
-          <div class="resume-item d-flex flex-column flex-md-row mb-5">
-            <div class="resume-content mr-auto">
-              <h3 class="mb-0">Bullpenning</h3>
-              <div class="subheading mb-3">Python, Tableau, Statcast API</div>
-              <p>Worked independently to analyze how the number of pitchers per game, and specifically “bullpen days,”  influences performance based statistics
-                Used Python, Pandas, and PyBaseball using Statcast API to collect data, used Tableau to create a dynamic dashboard to visualize trends and relationships
-              </p>
-            </div>
-            <div class="resume-date text-md-right">
-              <a href="https://public.tableau.com/profile/kevin.jordan1362#!/vizhome/Bullpenning_Dashboard_Update/Dashboard1?publish=yes">Live
-              </a>
-              <a href = "https://github.com/kjordan18/kjordan18.github.io/tree/master/Bullpenning">
-              <i class = "fab fa-github"></i>
-            </a>
-            </div>
-          </div>
-
-          <div class="resume-item d-flex flex-column flex-md-row mb-5">
-            <div class="resume-content mr-auto">
-              <h3 class="mb-0">Clockwork Application</h3>
-              <div class="subheading mb-3">SQL, Python, matplotlib, JSON, JavaScript, Bootstrap, D3</div>
-              <p>Analyzed and gathered data from various recruiting projects through Clockwork’s SQL database using Days to Close and Closing Reason to determine business operations efficiency 
-                Used Python, Pandas, matplotlib, JSON, and the Clockwork SQL database to collect and analyze project data; HTML/CSS and Bootstrap to create templates, used D3 to make dynamic visualizations and waterfall diagram; Github/Heroku to deploy (was deployed, but no longer live)
-              </p>
-            </div>
-            <div class="resume-date text-md-right">
-                <!-- <a href="https://public.tableau.com/profile/kevin.jordan1362#!/vizhome/BullpenningDashboard/Dashboard1">Live
-                </a> -->
-                <a href = "https://github.com/kjordan18/kjordan18.github.io/tree/master/Clockwork%20Application">
-                  <i class = "fab fa-github"></i>
-                </a>
-            </div>
-          </div>
-
-          <div class="resume-item d-flex flex-column flex-md-row mb-5">
-            <div class="resume-content mr-auto">
-              <h3 class="mb-0">MLB Salaries</h3>
-              <div class="subheading mb-3">Scipy, LinRegress, Pandas, Numpy, Matplotlib</div>
-              <p>Worked in a group of three to analyze how MLB salaries are allocated based on various on and off field metrics, and the impact of high-paid individuals on their team’s performance
-                Used Python, Pandas to clean data, used Scipy to create a multi-variable linear regression model to show performance impact on salary, used matplotlib to visualize
-              </p>
-            </div>
-            <div class="resume-date text-md-right">
-                <a href = "https://github.com/kjordan18/kjordan18.github.io/blob/master/MLB%20Salary/MLB_Salaries_Project.ipynb">
-                  <i class = "fab fa-github"></i>
-                </a>
-            </div>
-          </div>
-
-        </div>
-
-      </section>
-
-      <hr class="m-0">
-
-      <section class="resume-section p-3 p-lg-5 d-flex flex-column" id="skills">
-        <div class="my-auto">
-          <h2 class="mb-5">Skills</h2>
-
-          <div class="subheading mb-3">Programming Languages &amp; Tools</div>
-          <ul class="list-inline dev-icons">
-            <li class="list-inline-item">
-              <i class="fab fa-python"></i>
-            </li>
-            <li class="list-inline-item">
-              <i class="fas fa-database"></i>
-            </li>
-            <li class="list-inline-item">
-              <i class="fab fa-r-project"></i>
-            </li>
-            <li class="list-inline-item">
-              <i class="fab fa-html5"></i>
-            </li>
-            <li class="list-inline-item">
-              <i class="fab fa-css3-alt"></i>
-            </li>
-            <li class="list-inline-item">
-              <i class="fab fa-js-square"></i>
-            </li>
-          </ul>
-          <li></li>
-
-          <div class="subheading mb-3">Complete List of Tools &amp; Skills</div>
-          <ul class="fa-ul mb-0">
-            <li>
-              <i class="subheading mb-3"></i>
-            Python, R, SQL, Pandas, Numpy, Scipy, matplotlib, JSON, APIs, Git/GitHub, Heroku, MySQL, SQLAlchemy, Excel, VBA, HTML/CSS, Bootstrap, Beautiful Soup, MongoDB, JavaScript, D3, Leaflet, Tableau, Hadoop, MS Office, MAC OS, Machine Learning with Keras, Multi-variable linear and Logistic Regression Analysis</li>
-            </ul>
-          </div>
-      </section>
-
-      <hr class="m-0">
-
-      <section class="resume-section p-3 p-lg-5 d-flex flex-column" id="additional_content">
-        <div class="my-auto">
-          <h2 class="mb-5">Additional Content</h2>
-          <div class="resume-content mr-auto">
-              <h3 class="mb-0">Baseball Mini-Projects</h3>
-              <ul></ul>
-              <a href="https://github.com/kjordan18/kjordan18.github.io/blob/master/Additional%20Content/Baseball%20Mini-Projects/pitchingTrends.ipynb">Pitching Trends</a>
-              <ul></ul>
-              <a href="https://github.com/kjordan18/kjordan18.github.io/blob/master/Additional%20Content/Baseball%20Mini-Projects/CatcherDefense.ipynb">Catcher Defensive WAR Analytics</a>
-              <ul></ul>
-              <h4 class="mb-0">Homeworks</h4>
-              <a href="https://github.com/kjordan18/kjordan18.github.io/tree/master/HW18_Tableau">Tableau
-              </a>
-              <ul></ul>
-              <a href="https://github.com/kjordan18/kjordan18.github.io/tree/master/HW17_Leaflet">Leaflet
-              </a>
-              <ul></ul>
-              <a href="https://github.com/kjordan18/kjordan18.github.io/tree/master/HW16_D3">D3
-              </a>
-              <ul></ul>
-              <a href="https://github.com/kjordan18/kjordan18.github.io/tree/master/HW15_Interactive_Dashboards">Interactive Visuaulzations and Dashboards
-              </a>
-              <ul></ul>
-              <a href="https://github.com/kjordan18/kjordan18.github.io/tree/master/HW14_JavaScript">JavaScript
-              </a>
-              <ul></ul>
-              <a href="https://github.com/kjordan18/kjordan18.github.io/tree/master/HW13_Web_Scraping">Web Scraping
-              </a>
-              <ul></ul>
-              <a href="https://github.com/kjordan18/kjordan18.github.io/tree/master/HW12_Web">Bootstrap & HTML
-              </a>
-              <ul></ul>
-              <a href="https://github.com/kjordan18/kjordan18.github.io/tree/master/HW11_Data_Storage">Data Storage
-              </a>
-              </div>
-          
-        </div>
-      </section>
-
-      <hr class="m-0">
-
-      
-
+      </div>
+      <img class="headshot" src="img/headshot.jpg" alt="Kevin Jordan">
     </div>
+  </div>
 
-    <!-- Bootstrap core JavaScript -->
-    <script src="vendor/jquery/jquery.min.js"></script>
-    <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <div class="wrap">
+    <div class="stats" aria-label="Selected impact">
+      <div class="stat"><b>+11%</b><span>ROI from MMM budget recommendations, leading to a full FY26 rollout at Atlassian</span></div>
+      <div class="stat"><b>$104M</b><span>annual paid media evaluated with my Opportunity Cost Calculator</span></div>
+      <div class="stat"><b>6 weeks</b><span>self-serve AI agent, prototype to production</span></div>
+      <div class="stat"><b>~$14M</b><span>estimated client revenue from models at Bridgenext</span></div>
+    </div>
+  </div>
 
-    <!-- Plugin JavaScript -->
-    <script src="vendor/jquery-easing/jquery.easing.min.js"></script>
+  <section id="projects">
+    <div class="wrap">
+      <h2>Live projects</h2>
+      <p class="sub">Apps I've designed, modeled and shipped end to end. Both are live; click through and try them.</p>
+      <div class="cards">
+        <article class="card">
+          <span class="tag">Baseball · Player development</span>
+          <h3>Prospect Profiles</h3>
+          <p>A Python data pipeline and Next.js profile template that turn Rapsodo and HitTrax session data into percentile-ranked prospect profiles for college coaches. Built as part of my high school coaching work.</p>
+          <ul>
+            <li>Statcast-trained pitch model mapped to Rapsodo metrics, grading each pitch with Stuff+, Location+, Pitching+ and xwOBA</li>
+            <li>Expected contact quality (xwOBA, xBA, xSLG) and contact-type mix from exit velocity and launch angle</li>
+            <li>Percentile ranks against grad-class and position cohorts, with a college-coach view and a development view</li>
+          </ul>
+          <div class="chips"><span class="chip">Python</span><span class="chip">Next.js</span><span class="chip">Statcast</span><span class="chip">Rapsodo</span><span class="chip">HitTrax</span></div>
+          <p style="font-size:14px">Shown on synthetic player data; conversations with local facilities are ongoing.</p>
+          <div class="btns"><a class="btn primary" href="https://test-pfyu.vercel.app" target="_blank" rel="noopener">Open the app ↗</a></div>
+        </article>
 
-    <!-- Custom scripts for this template -->
-    <script src="js/resume.min.js"></script>
+        <article class="card">
+          <span class="tag">Football · Projection model</span>
+          <h3>Fantasy Football Optimizer</h3>
+          <p>Paste an ESPN league link and get projections re-scored for that league's exact rules, using my own weekly projection model, not ESPN's.</p>
+          <ul>
+            <li>Best lineup for the coming week, with floor, projection and ceiling, and why</li>
+            <li>Waiver moves that raise your rest-of-season starting lineup, and the best free agents by position</li>
+            <li>Rest-of-season power rankings, positional scarcity, trade ideas and a trade simulator</li>
+          </ul>
+          <div class="chips"><span class="chip">Python</span><span class="chip">Projection modeling</span><span class="chip">Optimization</span><span class="chip">Vercel</span></div>
+          <div class="btns">
+            <a class="btn primary" href="https://fantasy-football-optimizer.vercel.app" target="_blank" rel="noopener">Open the app ↗</a>
+            <a class="btn" href="https://github.com/kjordan18/fantasy-football-optimizer" target="_blank" rel="noopener">Code</a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
 
-  </body>
+  <section id="experience">
+    <div class="wrap">
+      <h2>Experience</h2>
+      <p class="sub">Industry data science and professional sports analytics.</p>
 
+      <div class="job">
+        <div class="when"><span class="org">Atlassian</span>Dec 2024 – Sep 2026</div>
+        <div>
+          <h3>Data Scientist (Contractor)</h3>
+          <p class="note">Embedded rotation across GTM Data Science, Centralized AI, Growth Monetization, TWC Growth and Customer Analytics. Extended 3 months past the initial 18 on strong manager and partner reviews.</p>
+          <h4>Marketing measurement &amp; causal inference</h4>
+          <ul>
+            <li>Owned <strong>MMM actuals and spend tracking</strong> against budget recommendations that delivered <strong>+11% ROI</strong> and beat pilot-geo goals by 10%, leading to a full FY26 rollout of MMM-based budgeting.</li>
+            <li>Designed an <strong>incrementality measurement framework</strong> across 6+ initiatives and <strong>$31M</strong> in annual spend.</li>
+            <li>Built an <strong>Opportunity Cost Calculator</strong> used to evaluate and forecast paid media across <strong>$104M</strong> in annual spend.</li>
+          </ul>
+          <h4>AI agents &amp; product analytics</h4>
+          <ul>
+            <li>Built a DS-approved <strong>self-serve AI agent</strong> with Claude Code, grounded in SSOT experiment tables with skill, learnings and guardrails files, so non-technical stakeholders evaluate product experiments monthly; prototype to go-live in <strong>6 weeks</strong>.</li>
+            <li>Ran an <strong>AI &amp; Rovo enablement analysis</strong> across 2.9M tenant sites and 9.5M+ MAU, presented in executive-level meetings.</li>
+            <li>Reactivated the Team Stats Reservoir Dashboard (2.25M AI MAU, 11K+ customer-created agents), the source of truth for TEAM, IR, Marketing and external reporting.</li>
+          </ul>
+          <h4>Data engineering in Databricks</h4>
+          <ul>
+            <li>Migrated <strong>14 critical scheduled jobs</strong> to Databricks and production schemas; restored IMC Campaign Reporting within <strong>48 hours</strong> after a table deprecation.</li>
+            <li>Led the Tableau Server → Cloud migration for GTM dashboards.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="job">
+        <div class="when"><span class="org">Bridgenext</span>Oct 2021 – Sep 2024</div>
+        <div>
+          <h3>Data Scientist</h3>
+          <ul>
+            <li>Led a <strong>multi-touch email attribution model</strong> contributing to ~$5M in annual click revenue.</li>
+            <li>Engineered a <strong>store clustering model</strong> across 450 locations with a geographic dashboard, helping clients generate ~$4M annually.</li>
+            <li>Automated <strong>propensity modeling</strong> for targeted marketing, driving an estimated ~$3.5M revenue increase.</li>
+            <li>Built automated <strong>audience segmentation pipelines</strong> driving an estimated ~$1.5M in additional revenue.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="job">
+        <div class="when"><span class="org">Arizona Cardinals (NFL)</span>Jun 2019 – Oct 2021</div>
+        <div>
+          <h3>Football Data Analyst</h3>
+          <ul>
+            <li>Built <strong>ETL pipelines</strong> across Next Gen Stats tracking, PFF, telemetry and NFL data in SQL, R and Python to generate real-time performance metrics for coaches.</li>
+            <li>Developed a <strong>target probability model</strong> on NGS tracking data to identify the receiver most likely to be targeted on a play, supporting player personnel and in-game decisions.</li>
+            <li>Created Tableau dashboards with integrated video review, plus scouting reports and trade charts for coaches and front-office executives.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="job">
+        <div class="when"><span class="org">Cal Baseball</span>Feb 2019 – May 2019</div>
+        <div>
+          <h3>Baseball Analyst · UC Berkeley</h3>
+          <ul>
+            <li>Ran <strong>pre-game advanced scouting hitting meetings</strong> with Synergy data and video, preparing hitters including Andrew Vaughn and Korey Lee (both 2019 first-round MLB draft picks).</li>
+            <li>Built <strong>catcher receiving reports</strong> from Trackman data in Python, evaluating framing by zone area and by pitcher.</li>
+            <li>Ran player development research on Trackman data and paired visualizations with video so players could apply the findings.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="job">
+        <div class="when"><span class="org">Berkeley High School</span>Present</div>
+        <div>
+          <h3>Assistant Baseball Coach</h3>
+          <ul>
+            <li>Assistant coach for the Berkeley High baseball program, staying hands-on with today's game and invested in the Berkeley community.</li>
+            <li>Building the <a href="#projects">Prospect Profiles</a> platform to help players get seen by college coaches.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills">
+    <div class="wrap">
+      <h2>Skills</h2>
+      <p class="sub">What I reach for day to day.</p>
+      <div class="skills">
+        <div class="skill"><h3>Programming &amp; data</h3><div class="chips"><span class="chip">Python</span><span class="chip">SQL</span><span class="chip">R</span><span class="chip">Spark</span><span class="chip">Databricks</span><span class="chip">scikit-learn</span><span class="chip">statsmodels</span></div></div>
+        <div class="skill"><h3>Marketing analytics</h3><div class="chips"><span class="chip">Media Mix Modeling</span><span class="chip">Multi-Touch Attribution</span><span class="chip">Incrementality</span><span class="chip">RFM Segmentation</span><span class="chip">Funnel Optimization</span></div></div>
+        <div class="skill"><h3>Experimentation &amp; stats</h3><div class="chips"><span class="chip">A/B Testing</span><span class="chip">Causal Inference</span><span class="chip">Bayesian Statistics</span><span class="chip">Regression</span><span class="chip">Propensity Modeling</span><span class="chip">Clustering</span><span class="chip">Forecasting</span></div></div>
+        <div class="skill"><h3>AI &amp; agentic tools</h3><div class="chips"><span class="chip">Claude Code</span><span class="chip">Agentic Skill Design</span><span class="chip">Context Engineering</span><span class="chip">LLM Guardrails</span><span class="chip">Agents on SSOT Data</span></div></div>
+        <div class="skill"><h3>Data engineering &amp; BI</h3><div class="chips"><span class="chip">ETL Design</span><span class="chip">Scheduled Jobs</span><span class="chip">Bitbucket CI/CD</span><span class="chip">Tableau</span><span class="chip">Databricks Dashboards</span><span class="chip">QlikSense</span></div></div>
+        <div class="skill"><h3>Sports data</h3><div class="chips"><span class="chip">NFL Next Gen Stats</span><span class="chip">PFF</span><span class="chip">Player Tracking</span><span class="chip">Trackman</span><span class="chip">Synergy</span><span class="chip">Rapsodo</span><span class="chip">HitTrax</span><span class="chip">Statcast</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="education">
+    <div class="wrap">
+      <h2>Education</h2>
+      <p class="sub">&nbsp;</p>
+      <div class="edu">
+        <div class="card">
+          <span class="tag">B.A.</span>
+          <h3>Pitzer College</h3>
+          <p>Mathematical Economics (combined major). NCAA Division III student-athlete and two-year varsity captain.</p>
+        </div>
+        <div class="card">
+          <span class="tag">Certificate</span>
+          <h3>UC Berkeley Extension</h3>
+          <p>Data Analytics &amp; Visualization Boot Camp: 24 weeks of statistical modeling, Python, JavaScript, SQL, Tableau and machine learning.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="archive">
+    <div class="wrap">
+      <details>
+        <summary>Earlier projects (2018–2019)</summary>
+        <div class="archive">
+          <div><a href="https://github.com/kjordan18/kjordan18.github.io/blob/master/MVP%20Machine%20Learning%20Predictions/Machine_Learning_Predictions.ipynb">MVP Machine Learning Predictions</a><br>Gradient boosting classifier predicting MLB MVP voting.</div>
+          <div><a href="https://github.com/kjordan18/kjordan18.github.io/tree/master/Bullpenning">Bullpenning</a> · <a href="https://public.tableau.com/profile/kevin.jordan1362#!/vizhome/Bullpenning_Dashboard_Update/Dashboard1">Tableau</a><br>How pitchers per game and bullpen days affect performance, with Statcast data.</div>
+          <div><a href="https://github.com/kjordan18/kjordan18.github.io/tree/master/MLB%20Salary">MLB Salaries</a><br>Regression on how salaries are allocated and how high earners affect team performance.</div>
+          <div><a href="https://github.com/kjordan18/kjordan18.github.io/tree/master/Clockwork%20Application">Clockwork Application</a><br>Recruiting-pipeline efficiency analysis with SQL, Python and D3.</div>
+          <div><a href="https://github.com/kjordan18/kjordan18.github.io/blob/master/Additional%20Content/Baseball%20Mini-Projects/CatcherDefense.ipynb">Catcher Defensive WAR</a> · <a href="https://github.com/kjordan18/kjordan18.github.io/blob/master/Additional%20Content/Baseball%20Mini-Projects/pitchingTrends.ipynb">Pitching Trends</a><br>Baseball mini-projects.</div>
+          <div><a href="https://github.com/kjordan18/kjordan18.github.io/tree/master/Additional%20Content/Homeworks">Boot camp coursework</a><br>Web scraping, D3, Leaflet, Tableau and dashboard assignments.</div>
+        </div>
+      </details>
+    </div>
+  </section>
+</main>
+
+<footer id="contact">
+  <div class="wrap">
+    <div>
+      <h2>Let's talk.</h2>
+      <p>Open to data science roles in sports and in industry. Based in Berkeley, California.</p>
+    </div>
+    <div class="btns">
+      <a class="btn primary" href="mailto:kjordan.pitzer17@gmail.com">kjordan.pitzer17@gmail.com</a>
+      <a class="btn" href="https://www.linkedin.com/in/kevin-jordan-792a43110/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="assets/Kevin_Jordan_Resume_Data_Science.pdf" target="_blank" rel="noopener">Resume: Data Science</a>
+      <a class="btn" href="assets/Kevin_Jordan_Resume_Sports_Analytics.pdf" target="_blank" rel="noopener">Resume: Sports Analytics</a>
+    </div>
+  </div>
+</footer>
+
+</body>
 </html>
